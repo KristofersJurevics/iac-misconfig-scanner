@@ -1,0 +1,1356 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.1",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.public_assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "public_assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "acme-public-assets",
+            "force_destroy": false,
+            "tags": {
+              "env": "prod"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_ownership_controls.public_assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket_ownership_controls",
+          "name": "public_assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "rule": [
+              {
+                "object_ownership": "BucketOwnerEnforced"
+              }
+            ]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.public_assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "public_assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket.logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "logs",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "acme-app-logs",
+            "force_destroy": false,
+            "tags": {
+              "env": "prod"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "logs",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "availability_zone": "eu-west-1a",
+            "size": 100,
+            "type": "gp3",
+            "encrypted": true,
+            "tags": {
+              "env": "prod"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_db_instance.orders",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "orders",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "identifier": "orders",
+            "engine": "postgres",
+            "instance_class": "db.t4g.medium",
+            "allocated_storage": 50,
+            "storage_encrypted": true,
+            "publicly_accessible": false,
+            "tags": {
+              "env": "prod"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_iam_policy.ci_deploy",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "ci_deploy",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "ci-deploy",
+            "path": "/",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": [\"s3:PutObject\", \"s3:GetObject\"], \"Resource\": \"arn:aws:s3:::acme-app-artifacts/*\"}, {\"Effect\": \"Deny\", \"Action\": \"*\", \"Resource\": \"*\", \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}",
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_cloudtrail.main",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "main",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "main",
+            "s3_bucket_name": "acme-app-logs",
+            "enable_logging": true,
+            "is_multi_region_trail": true,
+            "enable_log_file_validation": true,
+            "include_global_service_events": true
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_account.data",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "acmedataprod",
+            "resource_group_name": "rg-app-prod",
+            "location": "westeurope",
+            "account_tier": "Standard",
+            "account_replication_type": "LRS",
+            "allow_nested_items_to_be_public": false,
+            "https_traffic_only_enabled": true,
+            "min_tls_version": "TLS1_2",
+            "tags": {
+              "env": "prod"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_storage_container.reports",
+          "mode": "managed",
+          "type": "azurerm_storage_container",
+          "name": "reports",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "reports",
+            "container_access_type": "private"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_network_security_group.web",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "web",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "nsg-web",
+            "resource_group_name": "rg-app-prod",
+            "location": "westeurope",
+            "security_rule": [
+              {
+                "name": "ssh-from-vpn",
+                "priority": 100,
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "Tcp",
+                "source_port_range": "*",
+                "destination_port_range": "22",
+                "source_address_prefix": "203.0.113.0/24",
+                "destination_address_prefix": "*",
+                "source_address_prefixes": [],
+                "destination_port_ranges": [],
+                "destination_address_prefixes": [],
+                "description": ""
+              },
+              {
+                "name": "https",
+                "priority": 110,
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "Tcp",
+                "source_port_range": "*",
+                "destination_port_range": "443",
+                "source_address_prefix": "Internet",
+                "destination_address_prefix": "*",
+                "source_address_prefixes": [],
+                "destination_port_ranges": [],
+                "destination_address_prefixes": [],
+                "description": ""
+              }
+            ],
+            "tags": {}
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_key_vault.app",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "kv-app-prod",
+            "resource_group_name": "rg-app-prod",
+            "location": "westeurope",
+            "sku_name": "standard",
+            "tenant_id": "00000000-0000-0000-0000-000000000000",
+            "purge_protection_enabled": true,
+            "soft_delete_retention_days": 90,
+            "tags": {
+              "env": "prod"
+            }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.kv_audit",
+          "mode": "managed",
+          "type": "azurerm_monitor_diagnostic_setting",
+          "name": "kv_audit",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "kv-audit",
+            "enabled_log": [
+              {
+                "category": "",
+                "category_group": "audit"
+              }
+            ],
+            "metric": []
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "azurerm_mssql_firewall_rule.office",
+          "mode": "managed",
+          "type": "azurerm_mssql_firewall_rule",
+          "name": "office",
+          "provider_name": "registry.terraform.io/hashicorp/azurerm",
+          "schema_version": 0,
+          "values": {
+            "name": "office",
+            "start_ip_address": "203.0.113.0",
+            "end_ip_address": "203.0.113.255"
+          },
+          "sensitive_values": {}
+        }
+      ],
+      "child_modules": [
+        {
+          "address": "module.network",
+          "resources": [
+            {
+              "address": "module.network.aws_security_group.admin",
+              "mode": "managed",
+              "type": "aws_security_group",
+              "name": "admin",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "admin",
+                "description": "admin access from the VPN range",
+                "ingress": [
+                  {
+                    "from_port": 22,
+                    "to_port": 22,
+                    "protocol": "tcp",
+                    "cidr_blocks": [
+                      "203.0.113.0/24"
+                    ],
+                    "ipv6_cidr_blocks": [],
+                    "description": "ssh from vpn",
+                    "prefix_list_ids": [],
+                    "security_groups": [],
+                    "self": false
+                  },
+                  {
+                    "from_port": 443,
+                    "to_port": 443,
+                    "protocol": "tcp",
+                    "cidr_blocks": [
+                      "0.0.0.0/0"
+                    ],
+                    "ipv6_cidr_blocks": [],
+                    "description": "https",
+                    "prefix_list_ids": [],
+                    "security_groups": [],
+                    "self": false
+                  }
+                ],
+                "tags": {}
+              },
+              "sensitive_values": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.public_assets",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "public_assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-public-assets",
+          "force_destroy": false,
+          "tags": {
+            "env": "prod"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_ownership_controls.public_assets",
+      "mode": "managed",
+      "type": "aws_s3_bucket_ownership_controls",
+      "name": "public_assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "rule": [
+            {
+              "object_ownership": "BucketOwnerEnforced"
+            }
+          ]
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.public_assets",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "public_assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket.logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "acme-app-logs",
+          "force_destroy": false,
+          "tags": {
+            "env": "prod"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_ebs_volume.data",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "eu-west-1a",
+          "size": 100,
+          "type": "gp3",
+          "encrypted": true,
+          "tags": {
+            "env": "prod"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "kms_key_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_db_instance.orders",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "orders",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "identifier": "orders",
+          "engine": "postgres",
+          "instance_class": "db.t4g.medium",
+          "allocated_storage": 50,
+          "storage_encrypted": true,
+          "publicly_accessible": false,
+          "tags": {
+            "env": "prod"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "endpoint": true,
+          "kms_key_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_security_group.admin",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "admin",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "admin",
+          "description": "admin access from the VPN range",
+          "ingress": [
+            {
+              "from_port": 22,
+              "to_port": 22,
+              "protocol": "tcp",
+              "cidr_blocks": [
+                "203.0.113.0/24"
+              ],
+              "ipv6_cidr_blocks": [],
+              "description": "ssh from vpn",
+              "prefix_list_ids": [],
+              "security_groups": [],
+              "self": false
+            },
+            {
+              "from_port": 443,
+              "to_port": 443,
+              "protocol": "tcp",
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "ipv6_cidr_blocks": [],
+              "description": "https",
+              "prefix_list_ids": [],
+              "security_groups": [],
+              "self": false
+            }
+          ],
+          "tags": {}
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_iam_policy.ci_deploy",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "ci_deploy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "ci-deploy",
+          "path": "/",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": [\"s3:PutObject\", \"s3:GetObject\"], \"Resource\": \"arn:aws:s3:::acme-app-artifacts/*\"}, {\"Effect\": \"Deny\", \"Action\": \"*\", \"Resource\": \"*\", \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}",
+          "tags": {}
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_cloudtrail.main",
+      "mode": "managed",
+      "type": "aws_cloudtrail",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "main",
+          "s3_bucket_name": "acme-app-logs",
+          "enable_logging": true,
+          "is_multi_region_trail": true,
+          "enable_log_file_validation": true,
+          "include_global_service_events": true
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_account.data",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "acmedataprod",
+          "resource_group_name": "rg-app-prod",
+          "location": "westeurope",
+          "account_tier": "Standard",
+          "account_replication_type": "LRS",
+          "allow_nested_items_to_be_public": false,
+          "https_traffic_only_enabled": true,
+          "min_tls_version": "TLS1_2",
+          "tags": {
+            "env": "prod"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "primary_access_key": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_container.reports",
+      "mode": "managed",
+      "type": "azurerm_storage_container",
+      "name": "reports",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "reports",
+          "container_access_type": "private"
+        },
+        "after_unknown": {
+          "id": true,
+          "storage_account_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.web",
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "nsg-web",
+          "resource_group_name": "rg-app-prod",
+          "location": "westeurope",
+          "security_rule": [
+            {
+              "name": "ssh-from-vpn",
+              "priority": 100,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "Tcp",
+              "source_port_range": "*",
+              "destination_port_range": "22",
+              "source_address_prefix": "203.0.113.0/24",
+              "destination_address_prefix": "*",
+              "source_address_prefixes": [],
+              "destination_port_ranges": [],
+              "destination_address_prefixes": [],
+              "description": ""
+            },
+            {
+              "name": "https",
+              "priority": 110,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "Tcp",
+              "source_port_range": "*",
+              "destination_port_range": "443",
+              "source_address_prefix": "Internet",
+              "destination_address_prefix": "*",
+              "source_address_prefixes": [],
+              "destination_port_ranges": [],
+              "destination_address_prefixes": [],
+              "description": ""
+            }
+          ],
+          "tags": {}
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_key_vault.app",
+      "mode": "managed",
+      "type": "azurerm_key_vault",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "kv-app-prod",
+          "resource_group_name": "rg-app-prod",
+          "location": "westeurope",
+          "sku_name": "standard",
+          "tenant_id": "00000000-0000-0000-0000-000000000000",
+          "purge_protection_enabled": true,
+          "soft_delete_retention_days": 90,
+          "tags": {
+            "env": "prod"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "vault_uri": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_monitor_diagnostic_setting.kv_audit",
+      "mode": "managed",
+      "type": "azurerm_monitor_diagnostic_setting",
+      "name": "kv_audit",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "kv-audit",
+          "enabled_log": [
+            {
+              "category": "",
+              "category_group": "audit"
+            }
+          ],
+          "metric": []
+        },
+        "after_unknown": {
+          "id": true,
+          "target_resource_id": true,
+          "log_analytics_workspace_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_mssql_firewall_rule.office",
+      "mode": "managed",
+      "type": "azurerm_mssql_firewall_rule",
+      "name": "office",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "office",
+          "start_ip_address": "203.0.113.0",
+          "end_ip_address": "203.0.113.255"
+        },
+        "after_unknown": {
+          "id": true,
+          "server_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws"
+      },
+      "azurerm": {
+        "name": "azurerm",
+        "full_name": "registry.terraform.io/hashicorp/azurerm"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.public_assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "public_assets",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "constant_value": "acme-public-assets"
+            },
+            "force_destroy": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "env": "prod"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_ownership_controls.public_assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket_ownership_controls",
+          "name": "public_assets",
+          "provider_config_key": "aws",
+          "expressions": {
+            "rule": {
+              "constant_value": [
+                {
+                  "object_ownership": "BucketOwnerEnforced"
+                }
+              ]
+            },
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.public_assets.id",
+                "aws_s3_bucket.public_assets"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.public_assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "public_assets",
+          "provider_config_key": "aws",
+          "expressions": {
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": true
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "restrict_public_buckets": {
+              "constant_value": true
+            },
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.public_assets.id",
+                "aws_s3_bucket.public_assets"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket.logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "constant_value": "acme-app-logs"
+            },
+            "force_destroy": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "env": "prod"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": true
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "restrict_public_buckets": {
+              "constant_value": true
+            },
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.logs.id",
+                "aws_s3_bucket.logs"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "provider_config_key": "aws",
+          "expressions": {
+            "availability_zone": {
+              "constant_value": "eu-west-1a"
+            },
+            "size": {
+              "constant_value": 100
+            },
+            "type": {
+              "constant_value": "gp3"
+            },
+            "encrypted": {
+              "constant_value": true
+            },
+            "tags": {
+              "constant_value": {
+                "env": "prod"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_db_instance.orders",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "orders",
+          "provider_config_key": "aws",
+          "expressions": {
+            "identifier": {
+              "constant_value": "orders"
+            },
+            "engine": {
+              "constant_value": "postgres"
+            },
+            "instance_class": {
+              "constant_value": "db.t4g.medium"
+            },
+            "allocated_storage": {
+              "constant_value": 50
+            },
+            "storage_encrypted": {
+              "constant_value": true
+            },
+            "publicly_accessible": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "env": "prod"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_policy.ci_deploy",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "ci_deploy",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "ci-deploy"
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "policy": {
+              "constant_value": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": [\"s3:PutObject\", \"s3:GetObject\"], \"Resource\": \"arn:aws:s3:::acme-app-artifacts/*\"}, {\"Effect\": \"Deny\", \"Action\": \"*\", \"Resource\": \"*\", \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}"
+            },
+            "tags": {
+              "constant_value": {}
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_cloudtrail.main",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "main"
+            },
+            "s3_bucket_name": {
+              "constant_value": "acme-app-logs"
+            },
+            "enable_logging": {
+              "constant_value": true
+            },
+            "is_multi_region_trail": {
+              "constant_value": true
+            },
+            "enable_log_file_validation": {
+              "constant_value": true
+            },
+            "include_global_service_events": {
+              "constant_value": true
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_storage_account.data",
+          "mode": "managed",
+          "type": "azurerm_storage_account",
+          "name": "data",
+          "provider_config_key": "azurerm",
+          "expressions": {
+            "name": {
+              "constant_value": "acmedataprod"
+            },
+            "resource_group_name": {
+              "constant_value": "rg-app-prod"
+            },
+            "location": {
+              "constant_value": "westeurope"
+            },
+            "account_tier": {
+              "constant_value": "Standard"
+            },
+            "account_replication_type": {
+              "constant_value": "LRS"
+            },
+            "allow_nested_items_to_be_public": {
+              "constant_value": false
+            },
+            "https_traffic_only_enabled": {
+              "constant_value": true
+            },
+            "min_tls_version": {
+              "constant_value": "TLS1_2"
+            },
+            "tags": {
+              "constant_value": {
+                "env": "prod"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_storage_container.reports",
+          "mode": "managed",
+          "type": "azurerm_storage_container",
+          "name": "reports",
+          "provider_config_key": "azurerm",
+          "expressions": {
+            "name": {
+              "constant_value": "reports"
+            },
+            "container_access_type": {
+              "constant_value": "private"
+            },
+            "storage_account_id": {
+              "references": [
+                "azurerm_storage_account.data.id",
+                "azurerm_storage_account.data"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_network_security_group.web",
+          "mode": "managed",
+          "type": "azurerm_network_security_group",
+          "name": "web",
+          "provider_config_key": "azurerm",
+          "expressions": {
+            "name": {
+              "constant_value": "nsg-web"
+            },
+            "resource_group_name": {
+              "constant_value": "rg-app-prod"
+            },
+            "location": {
+              "constant_value": "westeurope"
+            },
+            "security_rule": {
+              "constant_value": [
+                {
+                  "name": "ssh-from-vpn",
+                  "priority": 100,
+                  "direction": "Inbound",
+                  "access": "Allow",
+                  "protocol": "Tcp",
+                  "source_port_range": "*",
+                  "destination_port_range": "22",
+                  "source_address_prefix": "203.0.113.0/24",
+                  "destination_address_prefix": "*",
+                  "source_address_prefixes": [],
+                  "destination_port_ranges": [],
+                  "destination_address_prefixes": [],
+                  "description": ""
+                },
+                {
+                  "name": "https",
+                  "priority": 110,
+                  "direction": "Inbound",
+                  "access": "Allow",
+                  "protocol": "Tcp",
+                  "source_port_range": "*",
+                  "destination_port_range": "443",
+                  "source_address_prefix": "Internet",
+                  "destination_address_prefix": "*",
+                  "source_address_prefixes": [],
+                  "destination_port_ranges": [],
+                  "destination_address_prefixes": [],
+                  "description": ""
+                }
+              ]
+            },
+            "tags": {
+              "constant_value": {}
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_key_vault.app",
+          "mode": "managed",
+          "type": "azurerm_key_vault",
+          "name": "app",
+          "provider_config_key": "azurerm",
+          "expressions": {
+            "name": {
+              "constant_value": "kv-app-prod"
+            },
+            "resource_group_name": {
+              "constant_value": "rg-app-prod"
+            },
+            "location": {
+              "constant_value": "westeurope"
+            },
+            "sku_name": {
+              "constant_value": "standard"
+            },
+            "tenant_id": {
+              "constant_value": "00000000-0000-0000-0000-000000000000"
+            },
+            "purge_protection_enabled": {
+              "constant_value": true
+            },
+            "soft_delete_retention_days": {
+              "constant_value": 90
+            },
+            "tags": {
+              "constant_value": {
+                "env": "prod"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_monitor_diagnostic_setting.kv_audit",
+          "mode": "managed",
+          "type": "azurerm_monitor_diagnostic_setting",
+          "name": "kv_audit",
+          "provider_config_key": "azurerm",
+          "expressions": {
+            "name": {
+              "constant_value": "kv-audit"
+            },
+            "enabled_log": {
+              "constant_value": [
+                {
+                  "category": "",
+                  "category_group": "audit"
+                }
+              ]
+            },
+            "metric": {
+              "constant_value": []
+            },
+            "target_resource_id": {
+              "references": [
+                "azurerm_key_vault.app.id",
+                "azurerm_key_vault.app"
+              ]
+            },
+            "log_analytics_workspace_id": {
+              "references": [
+                "azurerm_log_analytics_workspace.sec.id",
+                "azurerm_log_analytics_workspace.sec"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "azurerm_mssql_firewall_rule.office",
+          "mode": "managed",
+          "type": "azurerm_mssql_firewall_rule",
+          "name": "office",
+          "provider_config_key": "azurerm",
+          "expressions": {
+            "name": {
+              "constant_value": "office"
+            },
+            "start_ip_address": {
+              "constant_value": "203.0.113.0"
+            },
+            "end_ip_address": {
+              "constant_value": "203.0.113.255"
+            },
+            "server_id": {
+              "references": [
+                "azurerm_mssql_server.main.id",
+                "azurerm_mssql_server.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {
+        "network": {
+          "source": "./modules/network",
+          "module": {
+            "resources": [
+              {
+                "address": "aws_security_group.admin",
+                "mode": "managed",
+                "type": "aws_security_group",
+                "name": "admin",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "admin"
+                  },
+                  "description": {
+                    "constant_value": "admin access from the VPN range"
+                  },
+                  "ingress": {
+                    "constant_value": [
+                      {
+                        "from_port": 22,
+                        "to_port": 22,
+                        "protocol": "tcp",
+                        "cidr_blocks": [
+                          "203.0.113.0/24"
+                        ],
+                        "ipv6_cidr_blocks": [],
+                        "description": "ssh from vpn",
+                        "prefix_list_ids": [],
+                        "security_groups": [],
+                        "self": false
+                      },
+                      {
+                        "from_port": 443,
+                        "to_port": 443,
+                        "protocol": "tcp",
+                        "cidr_blocks": [
+                          "0.0.0.0/0"
+                        ],
+                        "ipv6_cidr_blocks": [],
+                        "description": "https",
+                        "prefix_list_ids": [],
+                        "security_groups": [],
+                        "self": false
+                      }
+                    ]
+                  },
+                  "tags": {
+                    "constant_value": {}
+                  }
+                },
+                "schema_version": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "timestamp": "2026-12-07T00:00:00Z",
+  "errored": false
+}
