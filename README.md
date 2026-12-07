@@ -1,6 +1,6 @@
 # IaC Misconfiguration Scanner (`iacscan`)
 
-![ci](https://github.com/Saivignesh-1177/iac-misconfig-scanner/actions/workflows/ci.yml/badge.svg)
+![ci](https://github.com/Saivignesh-1177/iac-misconfig-scanner/actions/workflows/ci.yml/badge.svg) [![license](https://img.shields.io/github/license/Saivignesh-1177/iac-misconfig-scanner)](LICENSE)
 
 Most cloud breaches I have read about start with a configuration choice, not an exploit: a public bucket,
 SSH open to the internet, an admin policy on a CI role, a trail that was turned off. If the infrastructure is
