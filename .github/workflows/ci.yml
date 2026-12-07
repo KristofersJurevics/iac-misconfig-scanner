@@ -29,3 +29,10 @@ jobs:
           python3 -m iacscan examples/vulnerable/tfplan.json --format sarif -o vulnerable.sarif
           code=$?
           test "$code" -eq 1 || { echo "expected exit 1, got $code"; exit 1; }
+      - name: Plans from real terraform plan runs (hashicorp/aws)
+        run: |
+          python3 -m iacscan examples/real-aws/hardened/tfplan.json
+          set +e
+          python3 -m iacscan examples/real-aws/vulnerable/tfplan.json
+          code=$?
+          test "$code" -eq 1 || { echo "expected exit 1, got $code"; exit 1; }

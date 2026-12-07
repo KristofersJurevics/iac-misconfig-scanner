@@ -1,0 +1,26 @@
+name: Feature or rule request
+description: A new rule, a new output format, or a change to how the scanner behaves.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve
+      description: The misconfiguration you want caught, or the workflow that is awkward today.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A trimmed Terraform snippet or plan JSON fragment that should (or should not) produce a finding.
+      render: hcl
+  - type: textarea
+    id: mapping
+    attributes:
+      label: Control mapping (for new rules)
+      description: CIS section, NIST 800-53 control, ATT&CK technique if one honestly fits.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

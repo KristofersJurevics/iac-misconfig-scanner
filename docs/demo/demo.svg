@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="592" viewBox="0 0 670 592" role="img" aria-label="iacscan, real terraform plan, hashicorp/aws 5.100.0">
+<title>iacscan, real terraform plan, hashicorp/aws 5.100.0</title>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;white-space:pre}.lab{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-stretch:condensed;font-size:12px}</style>
+<rect x="0.5" y="0.5" width="669" height="591" fill="#000" stroke="#3a3a3a"/>
+<line x1="0" y1="26.5" x2="670" y2="26.5" stroke="#3a3a3a"/>
+<rect x="0" y="0" width="4" height="26" fill="#d9480f"/>
+<text class="lab" x="16" y="18" fill="#bdbdbd">iacscan, real terraform plan, hashicorp/aws 5.100.0</text>
+<text class="lab" x="654" y="18" fill="#6e6e6e" text-anchor="end">recorded from a real run</text>
+<defs>
+<clipPath id="c0"><rect x="16" y="29" height="19" width="0"><animate attributeName="width" values="0;0;506.0;506.0" keyTimes="0;0.04865;0.17240;1" dur="12.33s" repeatCount="indefinite"/></rect></clipPath>
+<clipPath id="c25"><rect x="16" y="504" height="19" width="0"><animate attributeName="width" values="0;0;489.2;489.2" keyTimes="0;0.35484;0.47432;1" dur="12.33s" repeatCount="indefinite"/></rect></clipPath>
+</defs>
+<text x="16" y="44" clip-path="url(#c0)"><tspan fill="#d9480f">$ </tspan><tspan fill="#ffffff">python -m iacscan examples/real-aws/vulnerable/tfplan.json</tspan></text>
+<text x="16" y="63" fill="#d0d0d0" opacity="0">examples/real-aws/vulnerable/tfplan.json: 9 finding(s), 0 suppressed<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.20078;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="82" fill="#ff6b5e" opacity="0">  CRITICAL IAC-AWS-002 aws_s3_bucket.public_assets<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.20349;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="101" fill="#d0d0d0" opacity="0">           Canned ACL 'public-read' grants access to everyone (or every AWS <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.20619;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="120" fill="#d0d0d0" opacity="0">account).<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.20889;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="139" fill="#ff6b5e" opacity="0">  CRITICAL IAC-AWS-006 aws_iam_policy.ci_deploy<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.21159;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="158" fill="#d0d0d0" opacity="0">           Statement 0 allows Action '*' on Resource '*' (full administrator<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.21430;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="177" fill="#d0d0d0" opacity="0">).<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.21700;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="196" fill="#ff6b5e" opacity="0">  HIGH     IAC-AWS-001 aws_s3_bucket.logs<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.21970;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="215" fill="#d0d0d0" opacity="0">           Public access block is attached but these settings are not true: <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.22240;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="234" fill="#d0d0d0" opacity="0">block_public_policy, restrict_public_buckets.<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.22511;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="253" fill="#ff6b5e" opacity="0">  HIGH     IAC-AWS-001 aws_s3_bucket.public_assets<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.22781;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="272" fill="#d0d0d0" opacity="0">           No aws_s3_bucket_public_access_block is attached to this bucket.<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.23051;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="291" fill="#ff6b5e" opacity="0">  HIGH     IAC-AWS-005 aws_security_group.admin<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.23321;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="310" fill="#d0d0d0" opacity="0">           Ingress from 0.0.0.0/0 to port(s) 22.<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.23592;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="329" fill="#ff6b5e" opacity="0">  HIGH     IAC-AWS-005 aws_vpc_security_group_ingress_rule.rdp<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.23862;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="348" fill="#d0d0d0" opacity="0">           Ingress from 0.0.0.0/0 to port(s) 3389.<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.24132;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="367" fill="#ff6b5e" opacity="0">  HIGH     IAC-AWS-007 aws_cloudtrail.main<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.24403;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="386" fill="#d0d0d0" opacity="0">           Trail is weakened: is_multi_region_trail = false, enable_log_file<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.24673;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="405" fill="#d0d0d0" opacity="0">_validation = false.<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.24943;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="424" fill="#d9b44a" opacity="0">  MEDIUM   IAC-AWS-003 aws_ebs_volume.data<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.25213;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="443" fill="#d0d0d0" opacity="0">           EBS volume is created with encrypted = false.<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.25484;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="462" fill="#d9b44a" opacity="0">  MEDIUM   IAC-AWS-004 aws_db_instance.orders<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.25754;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="481" fill="#d0d0d0" opacity="0">           storage_encrypted = false. RDS encryption cannot be turned on aft<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.26024;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="500" fill="#d0d0d0" opacity="0">er creation without a snapshot restore.<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.26294;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<text x="16" y="519" clip-path="url(#c25)"><tspan fill="#d9480f">$ </tspan><tspan fill="#ffffff">python -m iacscan examples/real-aws/hardened/tfplan.json</tspan></text>
+<text x="16" y="538" fill="#d0d0d0" opacity="0">examples/real-aws/hardened/tfplan.json: 0 finding(s), 0 suppressed<animate attributeName="opacity" values="0;1;1" keyTimes="0;0.50270;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/></text>
+<g opacity="0"><animate attributeName="opacity" values="0;1;1" keyTimes="0;0.59459;1" calcMode="discrete" dur="12.33s" repeatCount="indefinite"/><text x="16" y="557" fill="#d9480f">$ </text><rect x="32.8" y="544" width="8" height="16" fill="#ffffff"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></g>
+</svg>

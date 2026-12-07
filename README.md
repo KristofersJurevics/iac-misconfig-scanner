@@ -1,6 +1,61 @@
-# IaC Misconfiguration Scanner (`iacscan`)
+# iacscan: IaC Misconfiguration Scanner
 
-![ci](https://github.com/Saivignesh-1177/iac-misconfig-scanner/actions/workflows/ci.yml/badge.svg) [![license](https://img.shields.io/github/license/Saivignesh-1177/iac-misconfig-scanner)](LICENSE)
+**Catch public buckets, open SSH/RDP, admin IAM policies and weakened audit logs in a Terraform plan before `apply`, with each finding mapped to CIS, NIST 800-53 and ATT&CK.**
+
+[![ci](https://github.com/Saivignesh-1177/iac-misconfig-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/iac-misconfig-scanner/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/Saivignesh-1177/iac-misconfig-scanner)](https://github.com/Saivignesh-1177/iac-misconfig-scanner/releases)
+[![license](https://img.shields.io/github/license/Saivignesh-1177/iac-misconfig-scanner)](LICENSE)
+![python](https://img.shields.io/badge/python-3.9%2B-blue)
+![dependencies](https://img.shields.io/badge/dependencies-none%20(stdlib)-lightgrey)
+
+<p align="center">
+  <img src="docs/demo/demo.svg" alt="iacscan scanning a plan from a real terraform plan run: 9 findings on the vulnerable config, 0 on the hardened one" width="100%">
+</p>
+
+<sub>The animation above is rendered from a real run by [`tools/render_demo.py`](tools/render_demo.py) (spec in
+[`docs/demo/demo.json`](docs/demo/demo.json)). The plans were produced by `terraform plan` with the
+`hashicorp/aws` 5.100.0 provider and mock credentials; see [`examples/real-aws/`](examples/real-aws).</sub>
+
+## Quickstart (about a minute)
+
+Python 3.9 or newer. Standard library only, so there is nothing to `pip install`.
+
+```bash
+git clone https://github.com/Saivignesh-1177/iac-misconfig-scanner
+cd iac-misconfig-scanner
+python -m iacscan examples/vulnerable/tfplan.json    # 17 findings across all 13 rules, exit code 1
+python -m iacscan examples/hardened/tfplan.json      # 0 findings, exit code 0
+python -m unittest                                   # 58 tests
+```
+
+On your own Terraform:
+
+```bash
+terraform plan -out tfplan
+terraform show -json tfplan > tfplan.json
+python -m iacscan tfplan.json --format sarif -o iacscan.sarif
+```
+
+## Results
+
+Measured on 2026-12-07 with Python 3.13 on Windows 11, from a fresh clone. Command for each row:
+`python -m iacscan <plan> --format json` (and `--format sarif` for the SARIF column).
+
+| Plan | Source | Findings | critical / high / medium | Rules hit | SARIF results | Exit | Wall time |
+|---|---|---|---|---|---|---|---|
+| `examples/vulnerable/tfplan.json` | hand-modelled, AWS + Azure | 17 | 2 / 10 / 5 | 13 of 13 | 17 | 1 | 0.4 s |
+| `examples/hardened/tfplan.json` | hand-modelled, AWS + Azure | 0 | 0 / 0 / 0 | 0 | 0 | 0 | 0.4 s |
+| `examples/real-aws/vulnerable/tfplan.json` | real `terraform plan`, hashicorp/aws 5.100.0 | 9 | 2 / 5 / 2 | 7 of 7 AWS | 9 | 1 | 0.5 s |
+| `examples/real-aws/hardened/tfplan.json` | real `terraform plan`, includes a child module | 0 | 0 / 0 / 0 | 0 | 0 | 0 | 0.8 s |
+
+- The real AWS plan gives exactly the same 9 AWS findings as the hand-modelled plan of the same HCL, which is
+  the check I wanted on my model of the plan format. `tests/test_real_plans.py` pins that result in CI.
+- Unit tests: 58, run in about 3 s (`python -m unittest`). Every rule has at least one true-positive and one
+  true-negative case, enforced by a test.
+- Wall time is the whole process, mostly Python start-up. These plans have 9 to 16 resources; I have not
+  measured large plans.
+
+## Why this exists
 
 Most cloud breaches I have read about start with a configuration choice, not an exploit: a public bucket,
 SSH open to the internet, an admin policy on a CI role, a trail that was turned off. If the infrastructure is
@@ -8,13 +63,26 @@ in Terraform, those choices are visible in the plan before anything is created. 
 checks it against 13 rules for AWS and Azure, and reports in text, JSON or SARIF so the findings show up in
 GitHub code scanning.
 
-```
-terraform plan -out tfplan
-terraform show -json tfplan > tfplan.json
-python -m iacscan tfplan.json
+I wrote it to have a scanner I could read end to end in an afternoon: one Python function per rule, the
+control mapping next to the check, no guessing about values Terraform does not know yet, and exceptions that
+expire instead of piling up.
+
+## How it works
+
+```mermaid
+flowchart LR
+  tf[main.tf] -->|terraform plan + show -json| pj[tfplan.json]
+  pj --> load[plan.py: load, walk modules, keep config references]
+  load --> rules[rules.py: 13 checks + CIS / NIST / ATT&CK]
+  rules --> sup[suppress.py: tags or file, expiry + reason]
+  sup --> rep[report.py]
+  rep --> out[text / JSON / SARIF + exit code]
+  classDef accent stroke:#d9480f,stroke-width:2px;
+  class rules accent;
 ```
 
-It is Python 3.9+ standard library only. There is nothing to install and it makes no network calls.
+More detail, including what is generated and checked in CI, in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+and [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
 
 ## Design choices
 
@@ -51,7 +119,7 @@ empty where no technique honestly fits. Encryption at rest and missing logs are 
 behaviour. The rationale and fix for each rule are in [`docs/controls.md`](docs/controls.md), which is
 generated by `tools/gen_controls.py` and never edited by hand.
 
-## Demo
+## Full demo output
 
 [`examples/vulnerable/`](examples/vulnerable) breaks every rule. [`examples/hardened/`](examples/hardened) is the
 fixed version. Each folder has the `main.tf` and the `tfplan.json` that models it.
@@ -155,12 +223,45 @@ For resources without tags (`aws_security_group_rule`, `azurerm_network_security
 A suppression is valid through its expiry date. An unknown rule ID, a bad date or a missing reason exits 2. A
 suppression that matches no finding prints a warning so stale entries get cleaned up.
 
+## How it compares
+
+There are mature open-source scanners for this. Facts below are from their public docs and are meant as
+scope differences, not a scorecard.
+
+| | iacscan | Checkov | Trivy (`trivy config`) | KICS |
+|---|---|---|---|---|
+| Terraform input | plan JSON only | HCL and plan JSON | HCL and plan JSON | HCL (plus many other IaC formats) |
+| Other formats | none | CloudFormation, Kubernetes, Helm, Dockerfile, more | Kubernetes, Dockerfile, CloudFormation, more | CloudFormation, Kubernetes, Ansible, Dockerfile, more |
+| Built-in checks | 13 (AWS, Azure) | hundreds | hundreds (tfsec's checks moved here) | hundreds |
+| How checks are written | Python functions | Python or YAML | Rego | Rego |
+| Install | none, stdlib Python | `pip install checkov` | single binary | binary or container |
+| SARIF output | yes | yes | yes | yes |
+
+What iacscan does differently, on purpose: it only reads the plan (resolved variables, `for_each`, module
+inputs), it never reports a value Terraform marks unknown, every rule carries a CIS / NIST 800-53 / ATT&CK
+mapping in the same place as the check, and a suppression without an expiry date and a written reason is
+rejected.
+
+## When not to use it
+
+- **You want coverage.** 13 rules is a teaching-sized pack. For a real pipeline, Checkov or Trivy will catch
+  far more, across more providers and formats.
+- **You cannot run `terraform plan` in CI.** A plan needs provider credentials. HCL scanners work on the
+  source alone.
+- **You need live posture.** This sees the plan, not what changed in the console after apply. That is a CSPM
+  job (for example Prowler against a real account).
+- **You need findings annotated on `.tf` lines in pull requests.** SARIF locations point at the plan JSON.
+- **You run Azure and want a gate today.** The Azure rules are tested only against hand-modelled plans, not
+  against real azurerm provider output yet.
+
 ## Limitations
 
-- **The example plans are hand-built, not captured from `terraform plan`.** Running a real plan needs provider
-  downloads and cloud credentials, which I kept out of this repo. `tools/build_examples.py` writes them in the
-  `format_version` 1.2 layout (planned_values, resource_changes, configuration). Real provider output can carry
-  attributes or defaults that differ from mine. Testing against real plans is the first next step.
+- **The main example plans are hand-built, not captured from `terraform plan`.** `tools/build_examples.py`
+  writes them in the `format_version` 1.2 layout (planned_values, resource_changes, configuration). Real
+  provider output can carry attributes or defaults that differ from mine. The AWS half now also has plans from
+  real `terraform plan` runs ([`examples/real-aws/`](examples/real-aws), hashicorp/aws 5.100.0, mock
+  credentials), and they give the same findings. The Azure half has not been checked against real azurerm
+  output, because the azurerm provider wants credentials even to plan.
 - **Plan only, not live state.** Something changed in the console after apply is invisible. That is a CSPM job.
 - **No cross-module references.** If a public access block lives in a different module from its bucket and is
   wired through module outputs, the link is not followed and IAC-AWS-001 will report the bucket. Use a
@@ -180,7 +281,19 @@ suppression that matches no finding prints a warning so stale entries get cleane
 
 ## Next steps
 
-- [ ] Run against real plans from the AWS and azurerm providers and keep a few as fixtures
+- [x] Run against real plans from the AWS provider and keep them as fixtures (`examples/real-aws/`)
+- [ ] Same for the azurerm provider
 - [ ] Follow references through module outputs
 - [ ] Map findings back to `.tf` file and line using `terraform show -json` plus a light HCL block index
 - [ ] Rules for KMS key rotation, RDS public access, AKS API server exposure
+
+## Contributing
+
+Bug reports, rule ideas and fixtures from real provider output are all welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for setup and how to add a rule, and the
+[good first issues](https://github.com/Saivignesh-1177/iac-misconfig-scanner/labels/good%20first%20issue)
+for places to start. Security problems: [SECURITY.md](SECURITY.md).
+
+Regenerating the demo animation after an output change: `python tools/render_demo.py docs/demo/demo.json`.
+
+MIT licensed.

@@ -15,13 +15,16 @@ iacscan/
 tools/
   build_examples.py writes examples/*/tfplan.json from Python lists
   gen_controls.py   writes docs/controls.md from RULES (--check for CI)
+  render_demo.py    runs the demo commands and renders docs/demo/demo.svg
 examples/
   vulnerable/       main.tf + tfplan.json, breaks every rule
   hardened/         main.tf + tfplan.json, clean
+  real-aws/         AWS half of both, planned by real terraform + hashicorp/aws (mock credentials)
 tests/
   helpers.py        r() and plan_doc() build minimal plans in memory
   test_rules.py     CASES: one true positive and one true negative per rule, plus edge cases
   test_cli.py       loading, suppressions, exit codes, output formats, generated files
+  test_real_plans.py  expected findings on the real-provider plans
 .github/workflows/ci.yml
 ```
 

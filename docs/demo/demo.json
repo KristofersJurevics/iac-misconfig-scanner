@@ -1,0 +1,10 @@
+{
+  "title": "iacscan, real terraform plan, hashicorp/aws 5.100.0",
+  "out": "docs/demo/demo.svg",
+  "accent": "#d9480f",
+  "width_cols": 76,
+  "steps": [
+    {"cmd": "python -m iacscan examples/real-aws/vulnerable/tfplan.json", "max_lines": 19, "expect_exit": 1},
+    {"cmd": "python -m iacscan examples/real-aws/hardened/tfplan.json", "max_lines": 4, "expect_exit": 0}
+  ]
+}
