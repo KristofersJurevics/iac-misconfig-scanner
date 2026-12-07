@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+      # Stdlib only, so the runner's preinstalled python3 is enough and there is one less action to pin.
+      - name: Python version
+        run: python3 --version
+      - name: Unit tests
+        run: python3 -m unittest -v
+      - name: Generated files are up to date
+        run: |
+          python3 tools/build_examples.py
+          python3 tools/gen_controls.py
+          git diff --exit-code
+      - name: Hardened example must be clean
+        run: python3 -m iacscan examples/hardened/tfplan.json
+      - name: Vulnerable example must fail with exit code 1
+        run: |
+          set +e
+          python3 -m iacscan examples/vulnerable/tfplan.json --format sarif -o vulnerable.sarif
+          code=$?
+          test "$code" -eq 1 || { echo "expected exit 1, got $code"; exit 1; }
