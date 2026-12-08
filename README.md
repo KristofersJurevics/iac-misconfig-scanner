@@ -103,12 +103,12 @@ and [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
 | IAC-AWS-002 | critical | S3 canned ACL `public-read` / `public-read-write` / `authenticated-read`, or a grant to AllUsers | AWS 2.1.4 | AC-3, AC-6 | T1530 |
 | IAC-AWS-003 | medium | EBS volume or instance block device with `encrypted = false` | AWS 2.2.1 | SC-28 | - |
 | IAC-AWS-004 | medium | RDS instance or cluster with `storage_encrypted = false` | AWS 2.3.1 | SC-28 | - |
-| IAC-AWS-005 | high | Security group ingress from `0.0.0.0/0` or `::/0` to 22 or 3389 (three resource styles) | AWS 5.2, 5.3 | SC-7, AC-17 | T1133 |
+| IAC-AWS-005 | high | Security group ingress from `0.0.0.0/0` or `::/0` to 22, 3389, 5985 or 5986 (three resource styles) | AWS 5.2, 5.3 | SC-7, AC-17 | T1133 |
 | IAC-AWS-006 | critical | IAM policy statement allowing Action `*` on Resource `*` | AWS 1.16 | AC-6 | T1078.004 |
 | IAC-AWS-007 | high | CloudTrail with logging off, single-region, or no log file validation | AWS 3.1, 3.2 | AU-2, AU-9, AU-12 | T1562.008 |
 | IAC-AZ-001 | high | Storage account allows public nested items, or container access type `blob` / `container` | Azure 3.7 | AC-3, SC-7 | T1530 |
 | IAC-AZ-002 | medium | Storage account allows HTTP or TLS below 1.2 | Azure 3.1, 3.15 | SC-8 | T1557 |
-| IAC-AZ-003 | high | NSG rule allowing `*` / `Internet` / `0.0.0.0/0` inbound to 22 or 3389 | Azure 6.1, 6.2 | SC-7, AC-17 | T1133 |
+| IAC-AZ-003 | high | NSG rule allowing `*` / `Internet` / `0.0.0.0/0` inbound to 22, 3389, 5985 or 5986 | Azure 6.1, 6.2 | SC-7, AC-17 | T1133 |
 | IAC-AZ-004 | medium | Key Vault with `purge_protection_enabled = false` | Azure 8.5 | CP-9, SC-12 | T1485 |
 | IAC-AZ-005 | medium | Key Vault with no diagnostic setting, or one that sends metrics only | Azure 5.1.5 | AU-2, AU-12 | - |
 | IAC-AZ-006 | high | Azure SQL firewall rule covering a /8 or wider (e.g. 0.0.0.0-255.255.255.255) | Azure 4.1.2 | SC-7, AC-3 | - |
@@ -272,7 +272,7 @@ rejected.
 - **IAM is pattern matching, not evaluation.** It catches `*` on `*`. It does not catch `NotAction`,
   `iam:PassRole` escalation paths, or `s3:*` on a bucket policy. Policies from `data.aws_iam_policy_document`
   are only checked when their JSON is known at plan time.
-- **Management ports are 22 and 3389 only.** WinRM, database ports and Kubernetes API are not covered.
+- **Management ports are SSH (22), RDP (3389) and WinRM (5985/5986).** Database ports and Kubernetes API are not covered.
 - **SARIF locations point at the plan JSON,** since the plan has no source positions. Line numbers are only
   useful when the JSON is pretty-printed; `terraform show -json` writes one line. I have not checked how GitHub
   displays results whose plan file is not committed, or whether it honours SARIF `suppressions`.

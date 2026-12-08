@@ -8,7 +8,7 @@ import unittest
 
 from iacscan.rules import RULES
 
-from .helpers import hits, r
+from .helpers import hits, r, plan
 
 BPA_ALL = {"block_public_acls": True, "block_public_policy": True, "ignore_public_acls": True,
            "restrict_public_buckets": True}
@@ -45,9 +45,13 @@ CASES = {
     ),
     "IAC-AWS-005": (
         [r("aws_security_group_rule", "s", {"type": "ingress", "protocol": "tcp", "from_port": 3380,
-                                             "to_port": 3390, "cidr_blocks": ["0.0.0.0/0"]})],
+                                             "to_port": 3390, "cidr_blocks": ["0.0.0.0/0"]}),
+         r("aws_security_group_rule", "winrm", {"type": "ingress", "protocol": "tcp", "from_port": 5985,
+                                                "to_port": 5985, "cidr_blocks": ["0.0.0.0/0"]})],
         [r("aws_security_group_rule", "s", {"type": "ingress", "protocol": "tcp", "from_port": 22,
-                                             "to_port": 22, "cidr_blocks": ["10.0.0.0/8"]})],
+                                             "to_port": 22, "cidr_blocks": ["10.0.0.0/8"]}),
+         r("aws_security_group_rule", "winrm", {"type": "ingress", "protocol": "tcp", "from_port": 5985,
+                                                "to_port": 5986, "cidr_blocks": ["10.0.0.0/8"]})],
     ),
     "IAC-AWS-006": (
         [r("aws_iam_role_policy", "p", {"policy": policy("Allow", ["*"], "*")})],
@@ -69,8 +73,12 @@ CASES = {
         [r("azurerm_storage_account", "s", {"https_traffic_only_enabled": True, "min_tls_version": "TLS1_2"})],
     ),
     "IAC-AZ-003": (
-        [r("azurerm_network_security_rule", "n", nsg_rule(destination_port_range="*"))],
-        [r("azurerm_network_security_rule", "n", nsg_rule(source_address_prefix="VirtualNetwork"))],
+        [r("azurerm_network_security_rule", "n", nsg_rule(destination_port_range="*")),
+         r("azurerm_network_security_rule", "winrm", nsg_rule(destination_port_range="5985-5986",
+                                                              source_address_prefix="Internet"))],
+        [r("azurerm_network_security_rule", "n", nsg_rule(source_address_prefix="VirtualNetwork")),
+         r("azurerm_network_security_rule", "winrm", nsg_rule(destination_port_range="5985-5986",
+                                                              source_address_prefix="10.0.0.0/8"))],
     ),
     "IAC-AZ-004": (
         [r("azurerm_key_vault", "k", {"purge_protection_enabled": False})],
@@ -143,6 +151,35 @@ class RuleEdgeCases(unittest.TestCase):
     def test_ebs_instance_root_block_device(self):
         inst = r("aws_instance", "i", {"root_block_device": [{"encrypted": False}]})
         self.assertEqual(hits("IAC-AWS-003", inst), ["aws_instance.i"])
+
+    def test_sg_winrm_all_resource_styles(self):
+        rule = next(rule for rule in RULES if rule.id == "IAC-AWS-005")
+        for port in (5985, 5986):
+            ingress = {"protocol": "tcp", "from_port": port, "to_port": port, "cidr_blocks": ["0.0.0.0/0"]}
+            resources = [r("aws_security_group", "inline", {"ingress": [ingress]}),
+                         r("aws_security_group_rule", "rule", {**ingress, "type": "ingress"}),
+                         r("aws_vpc_security_group_ingress_rule", "vpc", {
+                             "ip_protocol": "tcp", "from_port": port, "to_port": port, "cidr_ipv6": "::/0"})]
+            for resource in resources:
+                with self.subTest(port=port, style=resource["type"]):
+                    findings = list(rule.check(plan(resource)))
+                    self.assertEqual(len(findings), 1)
+                    self.assertIn(str(port), findings[0][1])
+            private = r("aws_security_group_rule", "private", {**ingress, "type": "ingress",
+                                                              "cidr_blocks": ["10.0.0.0/8"]})
+            self.assertEqual(hits(rule.id, private), [])
+
+    def test_nsg_winrm_range_and_private_source(self):
+        rule = next(rule for rule in RULES if rule.id == "IAC-AZ-003")
+        values = nsg_rule(destination_port_range="5985-5986", source_address_prefix="Internet")
+        for resource in (r("azurerm_network_security_rule", "rule", values),
+                         r("azurerm_network_security_group", "inline", {"security_rule": [values]})):
+            with self.subTest(style=resource["type"]):
+                findings = list(rule.check(plan(resource)))
+                self.assertEqual(len(findings), 1)
+                self.assertIn("5985, 5986", findings[0][1])
+        private = r("azurerm_network_security_rule", "private", {**values, "source_address_prefix": "10.0.0.0/8"})
+        self.assertEqual(hits(rule.id, private), [])
 
     def test_sg_all_traffic_protocol(self):
         sg = r("aws_security_group", "s", {"ingress": [{"protocol": "-1", "from_port": 0, "to_port": 0,

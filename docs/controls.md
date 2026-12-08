@@ -12,12 +12,12 @@ CIS sections refer to CIS AWS Foundations Benchmark v3.0.0 and CIS Microsoft Azu
 | [IAC-AWS-002](#iac-aws-002) | critical | S3 bucket ACL grants public access | AWS 2.1.4 | AC-3, AC-6 | [T1530](https://attack.mitre.org/techniques/T1530/) |
 | [IAC-AWS-003](#iac-aws-003) | medium | EBS volume not encrypted | AWS 2.2.1 | SC-28 | - |
 | [IAC-AWS-004](#iac-aws-004) | medium | RDS storage not encrypted | AWS 2.3.1 | SC-28 | - |
-| [IAC-AWS-005](#iac-aws-005) | high | Security group opens SSH/RDP to the internet | AWS 5.2, AWS 5.3 | SC-7, AC-17 | [T1133](https://attack.mitre.org/techniques/T1133/) |
+| [IAC-AWS-005](#iac-aws-005) | high | Security group opens SSH/RDP/WinRM to the internet | AWS 5.2, AWS 5.3 | SC-7, AC-17 | [T1133](https://attack.mitre.org/techniques/T1133/) |
 | [IAC-AWS-006](#iac-aws-006) | critical | IAM policy grants Action '*' on Resource '*' | AWS 1.16 | AC-6 | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) |
 | [IAC-AWS-007](#iac-aws-007) | high | CloudTrail trail disabled, single-region, or without log validation | AWS 3.1, AWS 3.2 | AU-2, AU-9, AU-12 | [T1562.008](https://attack.mitre.org/techniques/T1562/008/) |
 | [IAC-AZ-001](#iac-az-001) | high | Storage account or container allows anonymous blob access | Azure 3.7 | AC-3, SC-7 | [T1530](https://attack.mitre.org/techniques/T1530/) |
 | [IAC-AZ-002](#iac-az-002) | medium | Storage account allows HTTP or TLS below 1.2 | Azure 3.1, Azure 3.15 | SC-8 | [T1557](https://attack.mitre.org/techniques/T1557/) |
-| [IAC-AZ-003](#iac-az-003) | high | NSG allows SSH/RDP from the internet | Azure 6.1, Azure 6.2 | SC-7, AC-17 | [T1133](https://attack.mitre.org/techniques/T1133/) |
+| [IAC-AZ-003](#iac-az-003) | high | NSG allows SSH/RDP/WinRM from the internet | Azure 6.1, Azure 6.2 | SC-7, AC-17 | [T1133](https://attack.mitre.org/techniques/T1133/) |
 | [IAC-AZ-004](#iac-az-004) | medium | Key Vault without purge protection | Azure 8.5 | CP-9, SC-12 | [T1485](https://attack.mitre.org/techniques/T1485/) |
 | [IAC-AZ-005](#iac-az-005) | medium | Key Vault without diagnostic logging | Azure 5.1.5 | AU-2, AU-12 | - |
 | [IAC-AZ-006](#iac-az-006) | high | Azure SQL firewall open to the internet | Azure 4.1.2 | SC-7, AC-3 | - |
@@ -79,10 +79,10 @@ CIS sections refer to CIS AWS Foundations Benchmark v3.0.0 and CIS Microsoft Azu
 
 ### IAC-AWS-005
 
-**Security group opens SSH/RDP to the internet** (high, aws)
+**Security group opens SSH/RDP/WinRM to the internet** (high, aws)
 
 - Resource types: `aws_security_group`, `aws_security_group_rule`, `aws_vpc_security_group_ingress_rule`
-- Why it matters: SSH and RDP exposed to 0.0.0.0/0 or ::/0 are scanned within minutes of going live and are a common entry point for brute force and exploitation.
+- Why it matters: SSH, RDP and WinRM exposed to 0.0.0.0/0 or ::/0 are scanned within minutes of going live and are a common entry point for brute force and exploitation.
 - Fix: Restrict the source to a known admin CIDR, or remove the rule and use SSM Session Manager or a bastion.
 - CIS: AWS 5.2, AWS 5.3 | NIST: SC-7, AC-17 | ATT&CK: T1133
 
@@ -124,10 +124,10 @@ CIS sections refer to CIS AWS Foundations Benchmark v3.0.0 and CIS Microsoft Azu
 
 ### IAC-AZ-003
 
-**NSG allows SSH/RDP from the internet** (high, azure)
+**NSG allows SSH/RDP/WinRM from the internet** (high, azure)
 
 - Resource types: `azurerm_network_security_group`, `azurerm_network_security_rule`
-- Why it matters: Same exposure as IAC-AWS-005. Source '*', 'Internet' or 0.0.0.0/0 on 22 or 3389.
+- Why it matters: Same exposure as IAC-AWS-005. Source '*', 'Internet' or 0.0.0.0/0 on 22, 3389, 5985 or 5986.
 - Fix: Restrict source_address_prefix to an admin range, or use Azure Bastion or just-in-time VM access.
 - CIS: Azure 6.1, Azure 6.2 | NIST: SC-7, AC-17 | ATT&CK: T1133
 

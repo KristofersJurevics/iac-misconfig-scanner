@@ -17,7 +17,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 from .plan import Plan, Resource, linked
 
 SEVERITIES = ("low", "medium", "high", "critical")
-MGMT_PORTS = (22, 3389)
+MGMT_PORTS = (22, 3389, 5985, 5986)
 OPEN_CIDRS = {"0.0.0.0/0", "::/0"}
 AZ_ANY_SOURCES = {"*", "0.0.0.0", "0.0.0.0/0", "::/0", "internet", "any"}
 
@@ -327,9 +327,9 @@ RULES: List[Rule] = [
          "later needs a snapshot copy and restore, so it is cheapest to catch before the first apply.",
          "Set storage_encrypted = true and choose a kms_key_id.",
          check_rds_unencrypted, cis=("AWS 2.3.1",), nist=("SC-28",)),
-    Rule("IAC-AWS-005", "Security group opens SSH/RDP to the internet", "high", "aws",
+    Rule("IAC-AWS-005", "Security group opens SSH/RDP/WinRM to the internet", "high", "aws",
          ("aws_security_group", "aws_security_group_rule", "aws_vpc_security_group_ingress_rule"),
-         "SSH and RDP exposed to 0.0.0.0/0 or ::/0 are scanned within minutes of going live and are a "
+         "SSH, RDP and WinRM exposed to 0.0.0.0/0 or ::/0 are scanned within minutes of going live and are a "
          "common entry point for brute force and exploitation.",
          "Restrict the source to a known admin CIDR, or remove the rule and use SSM Session Manager or a bastion.",
          check_sg_mgmt_open, cis=("AWS 5.2", "AWS 5.3"), nist=("SC-7", "AC-17"), attack=("T1133",)),
@@ -356,9 +356,9 @@ RULES: List[Rule] = [
          "Plain HTTP and old TLS versions expose shared keys, SAS tokens and data to anyone on the network path.",
          "Set https_traffic_only_enabled = true (enable_https_traffic_only in azurerm v3) and min_tls_version = \"TLS1_2\".",
          check_az_storage_transport, cis=("Azure 3.1", "Azure 3.15"), nist=("SC-8",), attack=("T1557",)),
-    Rule("IAC-AZ-003", "NSG allows SSH/RDP from the internet", "high", "azure",
+    Rule("IAC-AZ-003", "NSG allows SSH/RDP/WinRM from the internet", "high", "azure",
          ("azurerm_network_security_group", "azurerm_network_security_rule"),
-         "Same exposure as IAC-AWS-005. Source '*', 'Internet' or 0.0.0.0/0 on 22 or 3389.",
+         "Same exposure as IAC-AWS-005. Source '*', 'Internet' or 0.0.0.0/0 on 22, 3389, 5985 or 5986.",
          "Restrict source_address_prefix to an admin range, or use Azure Bastion or just-in-time VM access.",
          check_az_nsg_mgmt_open, cis=("Azure 6.1", "Azure 6.2"), nist=("SC-7", "AC-17"), attack=("T1133",)),
     Rule("IAC-AZ-004", "Key Vault without purge protection", "medium", "azure", ("azurerm_key_vault",),
